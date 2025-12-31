@@ -1,0 +1,172 @@
+/* =========================
+   Base Reset
+========================= */
+* {
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f5f5f5;
+}
+
+/* =========================
+   Layout
+========================= */
+.overlay {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 80px;
+}
+
+.card {
+  width: 370px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 10px 15px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  font-size: 14px;
+  color: #1f1f1f;
+}
+
+.divider {
+  height: 1px;
+  background: #e0e0e0;
+  margin: 8px 0;
+}
+
+/* =========================
+   Checkbox
+========================= */
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+/* Hide native input */
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Base ---- */
+.checkmark {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid #cdcdcd;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Check icon (shared) */
+.checkmark::after {
+  content: '';
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  transform: rotate(-45deg);
+}
+
+/* =========================
+   Unchecked States
+========================= */
+
+/* Hover */
+.checkbox input:not(:checked):not(:disabled) + .checkmark:hover {
+  border-color: #bdbdbd;
+}
+
+.checkbox input:not(:checked):not(:disabled) + .checkmark:hover::after {
+  border-color: #e3e3e3;
+}
+
+/* Focus */
+.checkbox input:focus-visible:not(:checked) + .checkmark {
+  box-shadow: 0 0 0 3px #e7f0fe;
+}
+
+.checkbox input:focus-visible:not(:checked) + .checkmark::after {
+  border-color: #878787;
+}
+
+/* =========================
+   Checked States
+========================= */
+.checkbox input:checked + .checkmark {
+  background: #2469f6;
+  border-color: #2469f6;
+}
+
+.checkbox input:checked + .checkmark::after {
+  border-color: #ffffff;
+}
+
+/* Hover + Checked */
+.checkbox input:checked:not(:disabled) + .checkmark:hover {
+  background: #5087f8;
+  border-color: #5087f8;
+}
+
+/* Focus + Checked */
+.checkbox input:checked:focus-visible + .checkmark {
+  box-shadow: 0 0 0 3px #5087f8;
+}
+
+/* =========================
+   Disabled
+========================= */
+.checkbox input:disabled + .checkmark {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.checkbox input:disabled:checked + .checkmark {
+  background: #5087f8;
+  border-color: #5087f8;
+  box-shadow: none;
+}
+
+/* =========================
+   Button
+========================= */
+.done-btn {
+  margin: 10px 0;
+  width: 100%;
+  height: 40px;
+  background: #ffce22;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.done-btn:hover {
+  background: #ffd84d;
+}
+.done-btn:disabled {
+  background: #ffd84d;
+  cursor: not-allowed;
+}
+.done-btn:active {
+  background: #ffce22;
+}
+
